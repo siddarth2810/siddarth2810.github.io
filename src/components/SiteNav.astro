@@ -30,7 +30,7 @@ const currentPath = Astro.url.pathname;
       ) : (
         <a
           href="/"
-          class="hover:text-primary transition-colors duration-150 ease-in-out"
+          class="transition-colors duration-150 ease-in-out"
         >
           <Icon name="arrow-back" />
           <span>home</span>
@@ -45,7 +45,7 @@ const currentPath = Astro.url.pathname;
         <a
           href={link.href}
           aria-current={currentPath.startsWith(link.href) ? "page" : undefined}
-          class="hover:text-primary transition-colors duration-150 ease-in-out"
+          class="transition-colors duration-150 ease-in-out"
         >
           {link.label}
         </a>
@@ -66,7 +66,7 @@ const currentPath = Astro.url.pathname;
           <a
             href={link.href}
             aria-current={currentPath.startsWith(link.href) ? "page" : undefined}
-            class="site-nav__menu-link hover:text-primary transition-colors duration-150 ease-in-out"
+            class="site-nav__menu-link transition-colors duration-150 ease-in-out"
           >
             {link.label}
           </a>

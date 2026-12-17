@@ -401,24 +401,29 @@ hr {
 
 @layer components {
   /* ── Blog index ────────────────────────────────────────────────────────── */
-  .blog-index {
+  /* List pages (writing, projects) share one centred column at the prose measure. */
+  .blog-index,
+  .project-page {
     max-width: var(--page-shell-narrow);
     margin: 0 auto;
   }
 
-  .blog-index__header h1 {
+  .blog-index__header h1,
+  .project-page__header h1 {
     margin: 0;
     color: var(--ink);
     text-wrap: balance;
   }
 
-  .blog-index__header p {
+  .blog-index__header p,
+  .project-page__header p {
     margin: var(--s-2) 0 0;
     color: var(--muted);
     text-wrap: pretty;
   }
 
-  .blog-list {
+  .blog-list,
+  .project-list {
     display: flex;
     flex-direction: column;
     margin-top: var(--s-8);
@@ -791,7 +796,7 @@ hr {
 
   .blog-post__top:hover,
   .blog-post__top:focus-visible {
-    color: var(--ink);
+    color: var(--link);
   }
 }
 
@@ -820,7 +825,7 @@ hr {
 
 .site-nav a:hover,
 .site-nav a:focus-visible {
-  color: var(--ink);
+  color: var(--link);
 }
 
 .bodyy {
@@ -861,8 +866,8 @@ body > main.main--narrow {
 
 .back-link:hover,
 .back-link:focus-visible {
-  border-color: var(--muted);
-  color: var(--ink);
+  border-color: var(--link);
+  color: var(--link);
   text-decoration: none;
 }
 
@@ -944,7 +949,7 @@ body > main {
 
 .site-nav__menu-summary:hover,
 .site-nav__menu-summary:focus-visible {
-  color: var(--ink);
+  color: var(--link);
 }
 
 .site-nav__menu-icon {
@@ -1040,7 +1045,7 @@ html[data-theme-transition]::view-transition-new(root) {
 
 .theme-toggle:hover,
 .theme-toggle:focus-visible {
-  color: var(--ink);
+  color: var(--link);
 }
 
 .theme-toggle__sun {
@@ -1150,7 +1155,7 @@ html[data-theme="dark"] .theme-toggle__sun {
 
 .socials__link:hover,
 .socials__link:focus-visible {
-  color: var(--ink);
+  color: var(--link);
 }
 
 .socials__icon {
@@ -1233,7 +1238,7 @@ html[data-theme="dark"] .socials__icon {
 
 .section-action:hover,
 .section-action:focus-visible {
-  color: var(--ink);
+  color: var(--link);
 }
 
 .section-action__icon {
