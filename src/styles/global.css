@@ -1,23 +1,6 @@
 @tailwind components;
 
-/* Neue Montreal (Pangram Pangram) is self-hosted: drop the woff2 files into
-   public/fonts. Until they exist, the system stack below takes over. The
-   family has no semibold, so Medium serves weights 500–600. */
-@font-face {
-  font-family: "Neue Montreal";
-  src: url("/fonts/PPNeueMontreal-Regular.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Neue Montreal";
-  src: url("/fonts/PPNeueMontreal-Medium.woff2") format("woff2");
-  font-weight: 500 600;
-  font-style: normal;
-  font-display: swap;
-}
+/* Geist and Geist Mono load from Google Fonts in Layout.astro. */
 
 /* ── Design tokens ─────────────────────────────────────────────────────────
    Apple-inspired: values from apple.com's stylesheets and the Human Interface
@@ -26,7 +9,7 @@
 :root {
   /* Typefaces */
   --font-sans:
-    "Neue Montreal", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "Geist", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
     Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
