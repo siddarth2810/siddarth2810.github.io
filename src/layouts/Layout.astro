@@ -2,6 +2,8 @@
 import "../styles/global.css";
 import { ViewTransitions } from "astro:transitions";
 import SiteNav from "../components/SiteNav.astro";
+import BackLink from "../components/BackLink.astro";
+import "lenis/dist/lenis.css";
 import { hasMarkdownPage, markdownPath } from "../integrations/markdown.mjs";
 
 interface Props {
@@ -16,6 +18,9 @@ interface Props {
   updatedAt?: Date;
   tags?: string[];
   noindex?: boolean;
+  /** Where the back button goes. When set, the page shows it instead of the nav. */
+  backHref?: string;
+  backLabel?: string;
 }
 
 const {
@@ -28,12 +33,16 @@ const {
   updatedAt,
   tags = [],
   noindex = false,
+  backHref,
+  backLabel = "Back",
 } = Astro.props;
 
 // Astro.site comes from `site` in astro.config.mjs; Astro.url is this page.
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const socialImage = new URL(image, Astro.site);
 const isHomePage = Astro.url.pathname === "/";
+// Home and back-button pages share the prose measure, so nav, copy and footer line up.
+const isNarrow = isHomePage || Boolean(backHref);
 ---
 
 <!doctype html>
@@ -101,6 +110,7 @@ const isHomePage = Astro.url.pathname === "/";
     <meta name="twitter:creator" content="@Siddarth_0910" />
 
     <link rel="icon" type="image/png" href="/ship.png" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap" />
     <link
       rel="alternate"
       type="application/rss+xml"
@@ -127,12 +137,18 @@ const isHomePage = Astro.url.pathname === "/";
   <body
     class="bodyy mx-auto overflow-x-hidden px-4 py-16 md:overflow-x-visible md:px-6 md:py-24"
   >
-    <main class="relative">
-      <SiteNav isHomePage={isHomePage} />
+    {backHref && <BackLink href={backHref} label={backLabel} />}
+    <main class:list={["relative", { "main--narrow": isNarrow }]}>
+      {!backHref && <SiteNav isHomePage={isHomePage} />}
       <slot />
       <footer class="type-s-500 text-muted mt-24">
         <p>&copy; 2026 Siddarth Gundu.</p>
       </footer>
     </main>
+    <script>
+      import { setupSmoothScroll } from "../util/smoothScroll";
+
+      setupSmoothScroll();
+    </script>
   </body>
 </html>

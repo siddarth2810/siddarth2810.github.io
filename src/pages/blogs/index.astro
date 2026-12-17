@@ -43,7 +43,7 @@ const externalPosts = externalBlogs.map((blog) => ({
           return (
             <article class="blog-card">
               <a href={`/blogs/${post.slug}/`} class="blog-card__link">
-                <h2 class="type-m-600">{post.data.title}</h2>
+                <h2 class="type-h2">{post.data.title}</h2>
                 <p class="blog-card__meta type-s-500">
                   {formatPostDate(post.data.pubDate)} · About {readingLength}
                 </p>
@@ -76,7 +76,7 @@ const externalPosts = externalBlogs.map((blog) => ({
                 class="blog-card__link blog-card__link--external"
               >
                 <div class="blog-card__title-row">
-                  <h3 class="type-m-600">{blog.title}</h3>
+                  <h3 class="type-h2">{blog.title}</h3>
                   <Icon
                     name="arrow-up-right"
                     class="blog-card__external-icon"

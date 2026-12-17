@@ -1,3 +1,4 @@
+import { scrollToTop } from "./smoothScroll";
 import type { CollectionEntry } from "astro:content";
 
 type BlogPost = CollectionEntry<"blog">;
@@ -62,7 +63,7 @@ export const setupBlogTopButton = () => {
     });
 
     const handleClick = () => {
-      document.documentElement.scrollTo({ behavior: "smooth", top: 0 });
+      scrollToTop();
     };
 
     observer.observe(targetHeader);

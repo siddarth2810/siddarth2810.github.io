@@ -34,21 +34,16 @@ const minutes = getReadingTime(post);
   publishedAt={post.data.pubDate}
   updatedAt={post.data.updatedDate}
   tags={post.data.tags}
+  backHref="/blogs/"
+  backLabel="Writing"
 >
   <div class="blog-post-shell">
     <article class="blog-post">
       <header class="blog-post__header" id="blog-hero">
-        <h1 class="type-m-600">{post.data.title}</h1>
+        <h1 class="type-h1">{post.data.title}</h1>
         <p class="blog-post__meta type-s-500 type-tnum">
           Siddarth Gundu - {formatPostDate(post.data.pubDate)} · {minutes} min read
         </p>
-        {
-          post.data.description && (
-            <p class="blog-post__description type-m-500">
-              {post.data.description}
-            </p>
-          )
-        }
       </header>
 
       <div class="blog-prose type-prose">
