@@ -6,7 +6,6 @@ import type { CollectionEntry } from "astro:content";
 import externalBlogs from "../../constants/blogs.json";
 import {
   formatPostDate,
-  getPostSummary,
   getReadingTime,
   sortPostsByDate,
 } from "../../util/blog";
@@ -47,9 +46,6 @@ const externalPosts = externalBlogs.map((blog) => ({
                 <p class="blog-card__meta type-s-500">
                   {formatPostDate(post.data.pubDate)} · About {readingLength}
                 </p>
-                <p class="blog-card__summary type-s-500">
-                  {getPostSummary(post)}
-                </p>
                 {post.data.tags.length > 0 && (
                   <ul class="blog-card__tags" aria-label="Tags">
                     {post.data.tags.map((tag: string) => (
@@ -64,7 +60,7 @@ const externalPosts = externalBlogs.map((blog) => ({
       }
     </div>
 
-    <section class="external-writing" aria-labelledby="external-writing-title">
+    <section class="external-writing" aria-label="Writing published elsewhere">
       <div class="blog-list blog-list--external">
         {
           externalPosts.map((blog) => (

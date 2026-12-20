@@ -1,12 +1,14 @@
 ---
 import Icon from "./ui/Icon.astro";
-import ThemeToggle from "./ui/ThemeToggle.astro";
 
 interface Props {
-  isHomePage: boolean;
+  /** Where the arrow goes. Left out on the home page, which has no arrow. */
+  backHref?: string;
+  /** Accessible name for the arrow, e.g. "Home" or "Back to writing". */
+  backLabel?: string;
 }
 
-const { isHomePage } = Astro.props;
+const { backHref, backLabel = "Home" } = Astro.props;
 
 const navLinks = [
   { href: "/experience/", label: "work" },
@@ -25,15 +27,14 @@ const currentPath = Astro.url.pathname;
 >
   <div class="site-nav__home">
     {
-      isHomePage ? (
-        <ThemeToggle />
-      ) : (
+      backHref && (
         <a
-          href="/"
+          href={backHref}
+          aria-label={backLabel}
+          title={backLabel}
           class="transition-colors duration-150 ease-in-out"
         >
           <Icon name="arrow-back" />
-          <span>home</span>
         </a>
       )
     }
@@ -51,8 +52,6 @@ const currentPath = Astro.url.pathname;
         </a>
       ))
     }
-
-    {!isHomePage && <ThemeToggle />}
   </div>
 
   <details class="site-nav__menu">
@@ -72,8 +71,6 @@ const currentPath = Astro.url.pathname;
           </a>
         ))
       }
-
-      {!isHomePage && <ThemeToggle />}
     </div>
   </details>
 </nav>

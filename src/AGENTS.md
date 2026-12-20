@@ -4,7 +4,7 @@ Use this guide for changes under `src`.
 
 ## Routes And Layout
 
-- Keep shared navigation and theme behavior in `src/layouts/Layout.astro`, `src/components/SiteNav.astro`, and `src/components/ui/ThemeToggle.astro`.
+- Keep shared navigation in `src/layouts/Layout.astro` and `src/components/SiteNav.astro`. The site is light only.
 - Use `src/util/url.ts` for links that need to respect Astro's configured base path, external URL detection, or hostname labels.
 - Keep page-specific prose and section order inside the route file that renders it.
 

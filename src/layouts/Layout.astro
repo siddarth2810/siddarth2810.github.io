@@ -2,7 +2,6 @@
 import "../styles/global.css";
 import { ViewTransitions } from "astro:transitions";
 import SiteNav from "../components/SiteNav.astro";
-import BackLink from "../components/BackLink.astro";
 import "lenis/dist/lenis.css";
 import { hasMarkdownPage, markdownPath } from "../integrations/markdown.mjs";
 
@@ -18,8 +17,9 @@ interface Props {
   updatedAt?: Date;
   tags?: string[];
   noindex?: boolean;
-  /** Where the back button goes. When set, the page shows it instead of the nav. */
+  /** Where the nav's arrow goes. Defaults to the home page; the home page has no arrow. */
   backHref?: string;
+  /** Accessible name for the arrow, e.g. "Back to writing". */
   backLabel?: string;
 }
 
@@ -34,15 +34,15 @@ const {
   tags = [],
   noindex = false,
   backHref,
-  backLabel = "Back",
+  backLabel,
 } = Astro.props;
 
 // Astro.site comes from `site` in astro.config.mjs; Astro.url is this page.
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const socialImage = new URL(image, Astro.site);
 const isHomePage = Astro.url.pathname === "/";
-// Home and back-button pages share the prose measure, so nav, copy and footer line up.
-const isNarrow = isHomePage || Boolean(backHref);
+const navBackHref = isHomePage ? undefined : (backHref ?? "/");
+const navBackLabel = backLabel ?? (navBackHref === "/" ? "Home" : "Back");
 ---
 
 <!doctype html>
@@ -110,7 +110,7 @@ const isNarrow = isHomePage || Boolean(backHref);
     <meta name="twitter:creator" content="@Siddarth_0910" />
 
     <link rel="icon" type="image/png" href="/ship.png" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono:wght@300;400;500&display=swap" />
     <link
       rel="alternate"
       type="application/rss+xml"
@@ -118,28 +118,13 @@ const isNarrow = isHomePage || Boolean(backHref);
       href={new URL("rss.xml", Astro.site)}
     />
     <meta name="generator" content={Astro.generator} />
-    <script is:inline>
-      const storedTheme = localStorage.getItem("theme");
-      const prefersDark = window.matchMedia(
-        "(prefers-color-scheme: dark)",
-      ).matches;
-      const theme =
-        storedTheme === "dark" || storedTheme === "light"
-          ? storedTheme
-          : prefersDark
-            ? "dark"
-            : "light";
-      document.documentElement.dataset.theme = theme;
-      document.documentElement.style.colorScheme = theme;
-    </script>
     <ViewTransitions />
   </head>
   <body
-    class="bodyy mx-auto overflow-x-hidden px-4 py-16 md:overflow-x-visible md:px-6 md:py-24"
+    class="bodyy mx-auto overflow-x-hidden px-4 md:overflow-x-visible md:px-6"
   >
-    {backHref && <BackLink href={backHref} label={backLabel} />}
-    <main class:list={["relative", { "main--narrow": isNarrow }]}>
-      {!backHref && <SiteNav isHomePage={isHomePage} />}
+    <main class="relative">
+      <SiteNav backHref={navBackHref} backLabel={navBackLabel} />
       <slot />
       <footer class="type-s-500 text-muted mt-24">
         <p>&copy; 2026 Siddarth Gundu.</p>
