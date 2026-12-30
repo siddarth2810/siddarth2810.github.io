@@ -10,8 +10,6 @@ type Role = {
 };
 
 type Experience = {
-  /** Anchor for links from the home page, e.g. /experience/#runable. */
-  id: string;
   company: string;
   icon: string;
   iconAlt: string;
@@ -23,13 +21,13 @@ type Experience = {
 
 const experiences: Experience[] = [
   {
-    id: "runable",
     company: "Runable",
     icon: "/icons/runable.png",
     iconAlt: "Runable logo",
     location: "On site",
     roles: [
       {
+        title: "SDE 1",
         dates: "Jul 2026 – Present",
         points: [
           "Built and owned Runable's Windows desktop app end to end, from architecture to production: local AI chats, meeting notes, native notifications, auto-updates and the release pipeline.",
@@ -45,7 +43,6 @@ const experiences: Experience[] = [
     ],
   },
   {
-    id: "cncf",
     company: "Cloud Native Computing Foundation (CNCF)",
     icon: "/icons/cncf.svg",
     iconAlt: "Cloud Native Computing Foundation (CNCF) logo",
@@ -53,7 +50,7 @@ const experiences: Experience[] = [
     duration: "1 yr 4 mos",
     roles: [
       {
-        title: "Triager",
+        title: "Maintainer",
         dates: "Jul 2026 – Present · 4 mos",
         points: [
           "Part of Cortex team as triager, working on reviews, issue triage, and improvements.",
@@ -73,14 +70,13 @@ const experiences: Experience[] = [
     ],
   },
   {
-    id: "tower",
     company: "Tower",
     icon: "/icons/tower.svg",
     iconAlt: "Tower logo",
     location: "On-site",
     roles: [
       {
-        title: "Software Engineer",
+        title: "SDE 1",
         employment: "Full-time",
         dates: "Sep 2025 – Feb 2026 · 6 mos",
         points: [
@@ -94,7 +90,6 @@ const experiences: Experience[] = [
     ],
   },
   {
-    id: "linux-foundation",
     company: "The Linux Foundation",
     icon: "/icons/linux_foundation.webp",
     iconAlt: "The Linux Foundation logo",
@@ -123,7 +118,7 @@ const experiences: Experience[] = [
     <div class="experience-list mt-6">
       {
         experiences.map((experience) => (
-          <article class="experience-item" id={experience.id}>
+          <article class="experience-item">
             <header class="flex items-start gap-4">
               <img
                 class="experience-logo h-12 w-12 shrink-0 object-contain"
