@@ -131,9 +131,11 @@ const navBackLabel = backLabel ?? (navBackHref === "/" ? "Home" : "Back");
       </footer>
     </main>
     <script>
+      import { setupAnalytics } from "../util/analytics";
       import { setupSmoothScroll } from "../util/smoothScroll";
 
       setupSmoothScroll();
+      setupAnalytics();
     </script>
   </body>
 </html>
