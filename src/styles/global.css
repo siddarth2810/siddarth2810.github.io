@@ -921,6 +921,51 @@ body > main {
   text-decoration: underline;
 }
 
+/* A company name with its logo, inline in a sentence. Never wraps apart.
+   The faint line under the name says it is a link before you hover. */
+.company-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  color: var(--ink);
+  font-weight: var(--weight-bold);
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+
+.company-link__icon {
+  width: var(--s-4);
+  height: var(--s-4);
+  border-radius: 4px;
+  transition: transform 180ms var(--ease-out);
+}
+
+.company-link__name {
+  text-decoration: underline;
+  text-decoration-color: var(--text-tertiary);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 150ms ease;
+}
+
+.about-copy .company-link:hover,
+.about-copy .company-link:focus-visible {
+  color: var(--link);
+  text-decoration: none;
+}
+
+.company-link:hover .company-link__name,
+.company-link:focus-visible .company-link__name {
+  text-decoration-color: currentColor;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .company-link:hover .company-link__icon,
+  .company-link:focus-visible .company-link__icon {
+    transform: scale(1.15);
+  }
+}
+
 .experience-summary {
   max-width: var(--measure-prose);
   color: var(--fg);

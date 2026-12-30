@@ -4,6 +4,7 @@ description: "Siddarth Gundu explains Prometheus series, TSDB blocks, and how me
 pubDate: 2026-05-28
 tags: ["Parquet", "Open source"]
 draft: false
+featured: true
 ---
 
 I've been reading a LOT of articles lately and I think this gave me an intense urge to write something. I've decided that writing is one of those skills which I really want to get good at.

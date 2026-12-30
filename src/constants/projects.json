@@ -1,5 +1,14 @@
 [
   {
+    "id": 5,
+    "slug": "AI",
+    "title": "Claude Code Instrumentation",
+    "description": "Hooks based instrumentation for Claude-code using Grafana tempo",
+    "tech": ["Go", "AI observability", "Grafana Tempo"],
+    "badges": ["", ""],
+    "link": "https://github.com/siddarth2810/claude-code-instrumentation"
+  },
+  {
     "id": 1,
     "slug": "askmydoc",
     "title": "AskMyDoc",
@@ -34,15 +43,6 @@
     "tech": ["Rust", "GCC", "Bash", "Linux"],
     "badges": ["Systems", "Compiler"],
     "link": "https://github.com/siddarth2810/rust-compiler"
-  },
-  {
-    "id": 5,
-    "slug": "AI",
-    "title": "Claude Code Instrumentation",
-    "description": "Hooks based instrumentation for Claude-code using Grafana tempo",
-    "tech": ["Go", "AI observability", "Grafana Tempo"],
-    "badges": ["", ""],
-    "link": "https://github.com/siddarth2810/claude-code-instrumentation"
   },
   {
     "id": 6,
