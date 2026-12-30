@@ -2,6 +2,15 @@ import { readFile, writeFile } from "node:fs/promises";
 import TurndownService from "turndown";
 import { gfm } from "turndown-plugin-gfm";
 
+/** Names for the links in src/constants/socials.json. */
+const socialLabels = {
+  resume: "Resume",
+  twitter: "X (Twitter)",
+  github: "GitHub",
+  linkedin: "LinkedIn",
+  email: "Email",
+};
+
 export const majorPages = [
   {
     path: "/",
@@ -107,9 +116,22 @@ export const pageToMarkdown = (html, canonical) => {
   return `${markdown.replace(/^(# .+)$/m, `$1\n\nCanonical page: ${canonical}`)}\n`;
 };
 
+/** The page's own meta description, as plain text. @param {string} html */
+const metaDescription = (html) =>
+  html
+    .match(/<meta name="description" content="([^"]*)"/)?.[1]
+    .replace(/&#39;|&#x27;/g, "'")
+    .replace(/&quot;|&#34;/g, '"')
+    .replace(/&amp;|&#38;/g, "&");
+
 /** @returns {import("astro").AstroIntegration} */
 export default function markdownPages() {
   let site;
+  let root;
+  const readConstants = async (name) =>
+    JSON.parse(
+      await readFile(new URL(`src/constants/${name}.json`, root), "utf8"),
+    );
   return {
     name: "markdown-pages",
     hooks: {
@@ -117,6 +139,7 @@ export default function markdownPages() {
         if (!config.site)
           throw new Error("Markdown pages require a configured site URL.");
         site = config.site;
+        root = config.root;
       },
       "astro:build:done": async ({ dir, pages, logger }) => {
         const documents = await Promise.all(
@@ -137,6 +160,7 @@ export default function markdownPages() {
               path,
               url: new URL(markdownPath(path), site).href,
               title: markdown.match(/^# (.+)$/m)?.[1] ?? path,
+              description: metaDescription(html),
             };
           }),
         );
@@ -154,9 +178,33 @@ export default function markdownPages() {
               entry.path.startsWith("/blogs/") && entry.path !== "/blogs/",
           )
           .sort((a, b) => a.path.localeCompare(b.path));
+        const [profile, socials, projects, externalArticles] = await Promise.all(
+          ["profile", "socials", "projects", "blogs"].map(readConstants),
+        );
         const index = [
           "# Siddarth Gundu",
-          "> Personal portfolio, engineering work, projects, writing, open source contributions, and reading list.",
+          `> ${profile.summary}`,
+          `Official website: ${new URL("/", site).href}`,
+          `Current role: ${profile.jobTitle} at [${profile.employer.name}](${profile.employer.url})`,
+          `## Key facts (${profile.factsAsOf})`,
+          [
+            ...profile.facts,
+            `${articles.length + externalArticles.length} published articles and ${projects.length} listed projects`,
+          ]
+            .map((fact) => `- ${fact}`)
+            .join("\n"),
+          "## Experience",
+          profile.experience.map((role) => `- ${role}`).join("\n"),
+          "## Skills and topics",
+          `${profile.knowsAbout.join(", ")}.`,
+          "## Profiles and contact",
+          socials
+            .map(
+              (social) =>
+                `- [${socialLabels[social.name] ?? social.name}](${social.url})`,
+            )
+            .concat(profile.otherProfiles.map((url) => `- ${url}`))
+            .join("\n"),
           "The links below provide Markdown versions of the published pages. Each file links to its canonical HTML page. External articles remain on their original publishers' sites.",
           "## Main pages",
           majorLinks.join("\n"),
@@ -165,11 +213,26 @@ export default function markdownPages() {
                 "## Articles",
                 articles
                   .map((article) =>
-                    link(article.title, article.url, "Full published article."),
+                    link(
+                      article.title,
+                      article.url,
+                      article.description ?? "Full published article.",
+                    ),
                   )
                   .join("\n"),
               ]
             : []),
+          "## Articles published elsewhere",
+          externalArticles
+            .map((article) => `- [${article.title}](${article.link})`)
+            .join("\n"),
+          "## Selected projects",
+          projects
+            .slice(0, 5)
+            .map((project) =>
+              link(project.title, project.link, project.description),
+            )
+            .join("\n"),
         ].join("\n\n");
         await writeFile(new URL("llms.txt", dir), `${index}\n`);
         logger.info(

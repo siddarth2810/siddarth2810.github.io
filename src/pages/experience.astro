@@ -117,14 +117,16 @@ const experiences: Experience[] = [
     <h1 class="type-h1 m-0 text-balance text-title">Work</h1>
     <div class="experience-list mt-6">
       {
-        experiences.map((experience) => (
+        experiences.map((experience, index) => (
           <article class="experience-item">
             <header class="flex items-start gap-4">
               <img
                 class="experience-logo h-12 w-12 shrink-0 object-contain"
                 src={experience.icon}
                 alt={experience.iconAlt}
-                loading="lazy"
+                width="48"
+                height="48"
+                loading={index === 0 ? "eager" : "lazy"}
               />
               <div class="min-w-0">
                 <h2 class="type-h2 m-0 text-title">{experience.company}</h2>

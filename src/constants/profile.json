@@ -1,0 +1,22 @@
+{
+  "name": "Siddarth Gundu",
+  "jobTitle": "Software Engineer",
+  "employer": { "name": "Runable", "url": "https://runable.com/" },
+  "summary": "Siddarth Gundu is a software engineer at Runable who builds desktop apps and AI agent tooling, and is a maintainer of Cortex, the CNCF project for long-term Prometheus metrics storage. Previously at Tower Cloud and a Linux kernel mentee at The Linux Foundation.",
+  "factsAsOf": "December 2026",
+  "facts": [
+    "Works on Runable, an AI agent used by 2 million people",
+    "Maintainer of Cortex, a CNCF project with 5,800+ GitHub stars",
+    "Linux kernel contributor, with patches across ALSA, memory management selftests and tracing",
+    "Open source contributor to Open Library, Vortex and nix.dev",
+    "Taught Git to 250+ students, and helped organize CodeDay Hyderabad 2024"
+  ],
+  "experience": [
+    "**Runable**, SDE 1 (Jul 2026 – present): Owns the Windows desktop app end to end. Built the Rust driver that lets an AI agent use Windows apps, the logging pipeline, template search with PostgreSQL/pgvector and BM25, and the Flow voice-to-text experience in the desktop app.",
+    "**Cortex, Cloud Native Computing Foundation (CNCF)**, Maintainer (Jul 2026 – present), Contributor (Jul 2025 – Jun 2026): Reviews and issue triage. Contributed Parquet conversion safeguards, row-range constraints caching and native histogram improvements in Go.",
+    "**Tower (Tower Cloud)**, SDE 1 (Sep 2025 – Feb 2026): Built Go and TypeScript services and React dashboards for cloud metrics and logs, and ran Kubernetes observability with Loki, Prometheus and VictoriaMetrics.",
+    "**The Linux Foundation**, Linux Kernel Mentee (Mar 2025 – May 2025): Built and tested C patches through upstream kernel review."
+  ],
+  "knowsAbout": ["Desktop app development", "AI agents", "Computer use", "Observability", "Open source", "Rust", "Go", "TypeScript", "C", "React", "Next.js", "Electron", "Win32", "PostgreSQL", "pgvector", "Kubernetes", "Prometheus", "Cortex", "Loki", "VictoriaMetrics", "Parquet", "OpenTelemetry", "Linux kernel"],
+  "otherProfiles": ["https://dev.to/siddarth2810", "https://siddarth.hashnode.dev/"]
+}

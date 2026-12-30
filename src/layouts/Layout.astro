@@ -3,6 +3,7 @@ import "../styles/global.css";
 import { ViewTransitions } from "astro:transitions";
 import SiteNav from "../components/SiteNav.astro";
 import "lenis/dist/lenis.css";
+import { getStructuredData } from "../util/structuredData";
 import { hasMarkdownPage, markdownPath } from "../integrations/markdown.mjs";
 
 interface Props {
@@ -40,6 +41,17 @@ const {
 // Astro.site comes from `site` in astro.config.mjs; Astro.url is this page.
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const socialImage = new URL(image, Astro.site);
+const structuredData = getStructuredData({
+  site: Astro.site!,
+  canonical,
+  title,
+  description,
+  type,
+  image: socialImage,
+  publishedAt,
+  updatedAt,
+  tags,
+});
 const isHomePage = Astro.url.pathname === "/";
 const navBackHref = isHomePage ? undefined : (backHref ?? "/");
 const navBackLabel = backLabel ?? (navBackHref === "/" ? "Home" : "Back");
@@ -109,7 +121,20 @@ const navBackLabel = backLabel ?? (navBackHref === "/" ? "Home" : "Back");
     <meta name="twitter:image:alt" content={imageAlt} />
     <meta name="twitter:creator" content="@Siddarth_0910" />
 
-    <link rel="icon" type="image/png" href="/ship.png" />
+    {
+      !noindex && (
+        <script
+          is:inline
+          type="application/ld+json"
+          set:html={JSON.stringify(structuredData).replace(/</g, "\\u003c")}
+        />
+      )
+    }
+
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono:wght@300;400;500&display=swap" />
     <link
       rel="alternate"

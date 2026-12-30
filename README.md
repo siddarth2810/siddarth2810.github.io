@@ -18,7 +18,10 @@ by the existing content collection flow.
 
 `src/integrations/markdown.mjs` converts the rendered HTML, retaining article
 text, links, images, code blocks, and tables while removing navigation and page
-controls. Content changes are reflected automatically on the next build. Each
+controls. Content changes are reflected automatically on the next build, except
+`src/constants/profile.json` (summary, facts, experience and skills). It feeds
+`/llms.txt` and the schema.org data on every page, so update it when
+`src/pages/experience.astro` changes. Each
 HTML page advertises its Markdown alternate and `/llms.txt` in its head. These
 generated files are available with `npm run preview` and on the deployed static
 site, rather than in the development server.
